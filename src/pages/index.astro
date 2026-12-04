@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ToolCard from "../components/ToolCard.astro";
 import FaqAccordion from "../components/FaqAccordion.astro";
-import AdSlot from "../components/monetization/AdSlot.astro";
 import { t } from "../i18n";
 import { SITE } from "../config/site";
 import { PHOTO_TOOLS, VIDEO_TOOLS } from "../lib/tools";
@@ -338,11 +337,6 @@ const schema = [
       </div>
       <p class="k-oss__note">MIT licensed · issues &amp; pull requests welcome</p>
     </div>
-  </section>
-
-  <!-- Ad (content layer, below the fold, reserved height) -->
-  <section class="k-container">
-    <AdSlot minHeight={280} />
   </section>
 
   <!-- FAQ -->

@@ -33,7 +33,7 @@ export const GET: APIRoute = async () => {
 
   const entries: Array<{ path: string; lastmod?: string }> = [
     ...STATIC_ROUTES.map((path) => ({ path })),
-    ...ALL_TOOLS.map((tool) => ({ path: `/${tool.slug}` })),
+    ...ALL_TOOLS.filter((tool) => tool.status === "v1").map((tool) => ({ path: `/${tool.slug}` })),
     ...guides.map((g) => ({
       path: `/guides/${g.id}`,
       lastmod: g.data.dateModified ?? g.data.datePublished,

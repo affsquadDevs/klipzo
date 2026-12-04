@@ -30,7 +30,7 @@ and cached). Your audio and video are never part of those requests.
 ## Features
 
 **Photo** — crop, resize, rotate/flip, compress, format conversion (PNG/JPG/WebP),
-color/tone adjustments (WebGL), text & watermarks, background removal.
+color/tone adjustments (WebGL), text & watermarks, and EXIF metadata removal.
 
 **Video** — a multi-clip timeline editor:
 
@@ -57,8 +57,7 @@ The video pipeline is **capability-detected** so it always has a working path:
 **WebCodecs + Mediabunny** (primary, hardware-accelerated, no cross-origin
 isolation needed) → **MediaRecorder** → single-threaded **ffmpeg.wasm** as a
 universal fallback. The site deliberately does **not** enable cross-origin
-isolation, so ads/analytics work everywhere while the primary export path needs
-no `SharedArrayBuffer`.
+isolation. The primary export path needs no `SharedArrayBuffer`.
 
 ## Tech stack
 
@@ -107,12 +106,9 @@ scripts/qa-audit.mjs  static QA harness (npm run qa)
 
 ## Configuration
 
-Third-party integration IDs (AdSense / GA4 / GTM) and E-E-A-T identity
-(author, org, contact) are intentionally **placeholders** of the form `__NAME__`
-— grep-able and obviously fake, so nothing real ships in the repo. `isConfigured()`
-in [`src/config/site.ts`](src/config/site.ts) gates live integrations, so analytics
-and ads render dev stubs until real IDs are set. See [`CONFIG-TODO.md`](CONFIG-TODO.md)
-for the full list and where each value goes.
+Integration IDs and publisher information live in [`src/config/site.ts`](src/config/site.ts).
+AdSense can load only on reviewed tutorials at `https://klipzo.app`. See
+[`CONFIG-TODO.md`](CONFIG-TODO.md) for deployment configuration.
 
 ## Privacy
 

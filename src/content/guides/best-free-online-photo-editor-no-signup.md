@@ -62,7 +62,7 @@ If you reach a clean, full-quality download with no account and no watermark, yo
 
 Klipzo is a free, entirely in-browser photo and video editor. There is no upload, no account, no watermark, and no paid tier gating your exports. It is supported by ads on guide pages, not by charging you to save your own work. Photo tools run on Canvas and WebGL for fast, local editing, and metadata is stripped on export by default.
 
-That said, being honest about limits matters. An in-browser editor depends on your device's power, so very large images are constrained by your available memory. Some advanced features, such as on-device background removal, are newer and results can vary. For most everyday photo work, though, a client-side editor gives you the privacy of desktop software with the convenience of a web page.
+That said, being honest about limits matters. An in-browser editor depends on your device's power, so very large images are constrained by your available memory. Automatic subject cutouts are currently unavailable in Klipzo. For most everyday photo work, though, a client-side editor gives you the privacy of desktop software with the convenience of a web page.
 
 ## The bottom line
 

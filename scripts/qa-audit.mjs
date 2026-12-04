@@ -124,5 +124,25 @@ console.log(`\n[6] Editor bundle NOT on content pages`);
   }
 }
 
+console.log(`\n[7] AdSense limited to reviewed tutorials and the production origin`);
+{
+  const allowed = new Set([
+    "guides/how-to-remove-gps-location-from-a-photo/index.html",
+    "guides/how-to-add-captions-to-a-video-automatically/index.html",
+  ]);
+  let valid = true;
+  for (const f of htmlFiles) {
+    const path = relative(DIST, f);
+    const html = readFileSync(f, "utf8");
+    const hasLoader = html.includes("pagead/js/adsbygoogle.js");
+    const externalTag = /<script[^>]+src="[^"]*adsbygoogle/.test(html);
+    if (externalTag || hasLoader !== allowed.has(path) || (hasLoader && !html.includes("window.location.origin === productionOrigin"))) {
+      bad(`unexpected AdSense configuration in ${path}`);
+      valid = false;
+    }
+  }
+  if (valid) ok("only the reviewed tutorial pages contain a runtime-gated loader");
+}
+
 console.log(`\n${fail === 0 ? "✅ QA PASSED" : `❌ QA FAILED (${fail} issue${fail === 1 ? "" : "s"})`}\n`);
 process.exit(fail === 0 ? 0 : 1);
