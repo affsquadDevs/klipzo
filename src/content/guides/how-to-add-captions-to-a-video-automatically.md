@@ -28,3 +28,4 @@ The [auto-caption tool](/auto-caption-video) runs Whisper in your browser and tu
 - **Couldn’t read audio from the clips** means the browser couldn't decode the audio. Try an MP4 with AAC audio or another format your browser can decode.
 - **Words or timings are wrong** is common with overlapping speakers, music, or unusual names. Listen to the relevant part and edit the cue by hand. Generating again replaces the existing generated captions.
 - **The video won't export** can be a browser encoding limitation. Once captions exist, try the SRT download separately. It does not need a video encoder.
+- **The exported MP4 has captions but no sound** can occur when the browser can encode video but lacks AAC encoding. If **WebM** is available under **Clips**, try that format and play the downloaded file to check for sound.
