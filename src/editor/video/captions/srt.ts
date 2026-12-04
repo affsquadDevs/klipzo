@@ -2,11 +2,11 @@
 import type { CaptionSegment } from "./whisper";
 
 function srtTime(seconds: number): string {
-  const s = Math.max(0, seconds);
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = Math.floor(s % 60);
-  const ms = Math.round((s - Math.floor(s)) * 1000);
+  const totalMs = Math.round(Math.max(0, seconds) * 1000);
+  const h = Math.floor(totalMs / 3_600_000);
+  const m = Math.floor(totalMs / 60_000) % 60;
+  const sec = Math.floor(totalMs / 1000) % 60;
+  const ms = totalMs % 1000;
   const p2 = (n: number) => n.toString().padStart(2, "0");
   return `${p2(h)}:${p2(m)}:${p2(sec)},${ms.toString().padStart(3, "0")}`;
 }

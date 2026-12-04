@@ -1,6 +1,6 @@
 ---
 /**
- * Layout for content/landing/guide/policy pages — the light, fast, ad-bearing,
+ * Layout for content/landing/guide/policy pages — the light, fast,
  * SEO-ranking surface (§3.1, §6). Deliberately imports NO editor code.
  */
 import BaseLayout from "./BaseLayout.astro";
@@ -14,6 +14,7 @@ interface Props {
   ogImage?: string;
   ogType?: "website" | "article";
   noindex?: boolean;
+  allowAds?: boolean;
   schema?: Array<object | undefined | null>;
   crumbs?: Crumb[];
   /** Constrain <main> to prose width. */

@@ -6,7 +6,6 @@
 import ContentLayout from "./ContentLayout.astro";
 import FaqAccordion from "../components/FaqAccordion.astro";
 import AuthorByline from "../components/AuthorByline.astro";
-import AdSlot from "../components/monetization/AdSlot.astro";
 import ToolCard from "../components/ToolCard.astro";
 import { getTool, type Tool } from "../lib/tools";
 import { formatDate } from "../i18n/format";
@@ -44,6 +43,10 @@ const related = (relatedTools ?? [])
   .map((s) => getTool(s))
   .filter((t): t is Tool => Boolean(t));
 
+const allowAds =
+  slug === "how-to-remove-gps-location-from-a-photo" ||
+  slug === "how-to-add-captions-to-a-video-automatically";
+
 const schema = [
   organizationSchema(),
   personSchema(),
@@ -67,6 +70,7 @@ const schema = [
   crumbs={crumbs}
   schema={schema}
   narrow
+  allowAds={allowAds}
 >
   <article class="guide">
     <p class="guide__category">{category}</p>
@@ -82,8 +86,6 @@ const schema = [
     <div class="guide__body k-prose">
       <slot />
     </div>
-
-    <AdSlot minHeight={280} />
 
     {faqs && faqs.length > 0 && <FaqAccordion items={faqs} />}
 

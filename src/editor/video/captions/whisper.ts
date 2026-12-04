@@ -41,7 +41,7 @@ export function detectCaptionSupport(): CaptionSupport {
     supported: true,
     device: webgpu ? "webgpu" : "wasm",
     note: webgpu
-      ? "Runs on your GPU (WebGPU)."
+      ? "Uses WebGPU when available, with a CPU fallback."
       : "Runs on your CPU (slower). Desktop Chrome/Edge with WebGPU is much faster.",
   };
 }
@@ -117,24 +117,50 @@ export async function transcribeTimeline(
   const { pipeline, env } = transformers;
   env.allowLocalModels = false;
 
-  const transcriber = await pipeline("automatic-speech-recognition", MODEL, {
-    device: support.device,
-    progress_callback: (p: unknown) => {
-      const prog = p as { status?: string; progress?: number };
-      if (prog.status === "progress" && typeof prog.progress === "number") {
-        cb.onProgress?.(prog.progress / 100);
-      }
-    },
-  });
-  if (signal?.aborted) throw new DOMException("Cancelled", "AbortError");
+  async function run(device: CaptionSupport["device"]) {
+    cb.onStage?.("model");
+    cb.onProgress?.(0);
+    const transcriber = await pipeline("automatic-speech-recognition", MODEL, {
+      device,
+      progress_callback: (p: unknown) => {
+        const prog = p as { status?: string; progress?: number };
+        if (prog.status === "progress" && typeof prog.progress === "number") {
+          cb.onProgress?.(prog.progress / 100);
+        }
+      },
+    });
 
-  cb.onStage?.("transcribe");
-  cb.onProgress?.(0);
-  const result = (await transcriber(audio, {
-    chunk_length_s: 30,
-    stride_length_s: 5,
-    return_timestamps: true,
-  })) as { text: string; chunks?: Array<{ text: string; timestamp: [number, number | null] }> };
+    try {
+      signal?.throwIfAborted();
+      cb.onStage?.("transcribe");
+      cb.onProgress?.(0);
+      return (await transcriber(audio, {
+        chunk_length_s: 30,
+        stride_length_s: 5,
+        return_timestamps: true,
+      })) as { text: string; chunks?: Array<{ text: string; timestamp: [number, number | null] }> };
+    } finally {
+      await transcriber.dispose();
+    }
+  }
+
+  const gpu = "gpu" in navigator
+    ? navigator.gpu as { requestAdapter: () => Promise<object | null> }
+    : undefined;
+  const adapter = await gpu?.requestAdapter().catch(() => null);
+  let result;
+  try {
+    result = await (adapter
+      ? run("webgpu").catch(() => {
+          signal?.throwIfAborted();
+          return run("wasm");
+        })
+      : run("wasm"));
+  } catch {
+    signal?.throwIfAborted();
+    throw new CaptionError("Couldn’t load or run the captions model. Check your connection and try a short clip in desktop Chrome or Edge.");
+  }
+  signal?.throwIfAborted();
 
   const chunks = result.chunks ?? [];
   const total = totalDuration(project.clips);

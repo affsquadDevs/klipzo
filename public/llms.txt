@@ -49,7 +49,6 @@ project is open source, so the privacy claim is auditable rather than promised.
 - [WebP converter](https://klipzo.app/webp-converter): Convert images to and from WebP.
 - [Rotate image](https://klipzo.app/rotate-image): Rotate, flip, and straighten photos.
 - [Add text to photo](https://klipzo.app/add-text-to-photo): Captions, titles, and text watermarks with 100+ Google Fonts, baked in on-device.
-- [Remove background](https://klipzo.app/remove-background): Cut out the background from an image in the browser.
 
 ## Video tools
 
@@ -74,7 +73,7 @@ project is open source, so the privacy claim is auditable rather than promised.
 - [How browser editing keeps files private](https://klipzo.app/guides/how-browser-editing-keeps-files-private): The architecture behind the privacy guarantee.
 - [How to compress a photo without losing quality](https://klipzo.app/guides/how-to-compress-a-photo-without-losing-quality): Quality-preserving compression, explained.
 - [How to convert a video to GIF](https://klipzo.app/guides/how-to-convert-video-to-gif): Make a looping GIF from a clip.
-- [How to remove a background in your browser](https://klipzo.app/guides/how-to-remove-a-background-in-your-browser): On-device background removal.
+- [How to prepare a photo for background removal](https://klipzo.app/guides/how-to-remove-a-background-in-your-browser): Prepare a crop and check cutout edges.
 - [How to trim a video free without uploading](https://klipzo.app/guides/how-to-trim-a-video-free-without-uploading): Trim locally with no upload or watermark.
 - [How to add captions to a video automatically](https://klipzo.app/guides/how-to-add-captions-to-a-video-automatically): On-device AI captions; audio stays local; export burned-in or .srt.
 - [How to add music to a video for free](https://klipzo.app/guides/how-to-add-music-to-a-video-free): Background music and voiceover, mixed locally.

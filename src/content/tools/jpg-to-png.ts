@@ -52,7 +52,7 @@ const content: ToolContent = {
     "If you plan to remove the background next, PNG is the right container because it can store transparency.",
     "For sharing photos where size matters more than lossless quality, keep them as JPG or use WebP instead.",
   ],
-  related: ["png-to-jpg", "convert-image", "remove-background", "webp-converter"],
+  related: ["png-to-jpg", "convert-image", "webp-converter"],
 };
 
 export default content;

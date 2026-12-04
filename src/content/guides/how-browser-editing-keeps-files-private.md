@@ -14,7 +14,7 @@ faqs:
     answer: "For the processing step, yes, it matches a good offline app: the file stays on your device. The advantage over many web services is that there is no server receiving your file at all. The one thing to keep in mind is that a web page is still loaded from the internet, so use editors you trust and that clearly state they process locally."
   - question: "Does Klipzo keep any of my files after I close the tab?"
     answer: "Klipzo processes files on your device and does not upload them. Any temporary working data stays in your browser's local storage for the site and is cleared as your browser manages that storage. Nothing is stored on a Klipzo server, because there is no upload."
-relatedTools: ["compress-image", "crop-image", "trim-video", "remove-background"]
+relatedTools: ["compress-image", "crop-image", "trim-video", "auto-caption-video"]
 ---
 
 Editing in your browser keeps your files private because the actual work happens on your own device, not on a remote server. When a tool is fully client-side, your photo or video is loaded into the web page and processed by your device's own processor and graphics hardware. It is never uploaded, so there is no copy of your file sitting on anyone else's computer. That is the core reason Klipzo can promise real privacy: there is nothing to upload and no server doing the editing.
@@ -62,7 +62,7 @@ Photos and videos often carry hidden metadata, such as the GPS location where a 
 
 ## Honest limits to keep in mind
 
-Client-side editing is private, but a few things are worth stating plainly. The web page itself is still loaded from the internet, so it makes sense to use editors that clearly commit to local processing and to check them if you are cautious. Newer on-device features, like [background removal](/remove-background), run AI models in your browser and are still rolling out, so results can vary by device. And because everything runs on your hardware, very large files are limited by your device's memory rather than by a server's power.
+Client-side editing is private, but a few things are worth stating plainly. The web page itself is still loaded from the internet, so it makes sense to use editors that clearly commit to local processing and to check them if you are cautious. On-device features such as [automatic captions](/auto-caption-video) download model files to your browser. Processing time and support depend on your device. And because everything runs on your hardware, very large files are limited by your device's memory rather than by a server's power.
 
 ## The takeaway
 

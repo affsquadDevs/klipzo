@@ -2,7 +2,6 @@
 import ContentLayout from "../layouts/ContentLayout.astro";
 import FaqAccordion from "../components/FaqAccordion.astro";
 import ToolCard from "../components/ToolCard.astro";
-import AdSlot from "../components/monetization/AdSlot.astro";
 import { ALL_TOOLS, getTool, type Tool } from "../lib/tools";
 import { getToolContent } from "../content/tools";
 import {
@@ -34,6 +33,7 @@ const crumbs: Crumb[] = [
 ];
 
 const editorHref = `/editor?tool=${encodeURIComponent(tool.editorPreset)}`;
+const available = tool.status === "v1";
 const intro = content?.intro ?? tool.description;
 
 const faqs: FaqItem[] = content?.faqs ?? [
@@ -73,23 +73,30 @@ const schema = [
   description={tool.description}
   canonical={`/${tool.slug}`}
   crumbs={crumbs}
-  schema={schema}
+  schema={available ? schema : [organizationSchema(), breadcrumbSchema(crumbs)]}
+  noindex={!available}
 >
   <article class="tool">
     <header class="tool__hero">
       <p class="tool__eyebrow">🔒 Free · No sign-up · Nothing uploaded</p>
       <h1>{tool.h1}</h1>
       <p class="tool__intro">{intro}</p>
-      <div class="tool__cta">
-        <a href={editorHref} class="k-btn k-btn-primary tool__ctabtn">Open in the editor →</a>
-        <span class="tool__ctanote">Opens instantly. Your file stays on your device.</span>
-      </div>
+      {
+        available && (
+          <div class="tool__cta">
+            <a href={editorHref} class="k-btn k-btn-primary tool__ctabtn">
+              Open in the editor →
+            </a>
+            <span class="tool__ctanote">Opens instantly. Your file stays on your device.</span>
+          </div>
+        )
+      }
     </header>
 
     {content?.body && <p class="tool__body k-prose">{content.body}</p>}
 
     {
-      content?.howTo && (
+      available && content?.howTo && (
         <section class="tool__section">
           <h2>{content.howTo.title}</h2>
           <ol class="tool__steps">
@@ -100,13 +107,15 @@ const schema = [
               </li>
             ))}
           </ol>
-          <a href={editorHref} class="k-btn k-btn-ghost">Try it now →</a>
+          <a href={editorHref} class="k-btn k-btn-ghost">
+            Try it now →
+          </a>
         </section>
       )
     }
 
     {
-      content?.tips && content.tips.length > 0 && (
+      available && content?.tips && content.tips.length > 0 && (
         <section class="tool__section">
           <h2>Tips</h2>
           <ul class="tool__tips k-prose">
@@ -118,19 +127,40 @@ const schema = [
       )
     }
 
-    <section class="tool__section tool__privacy k-card">
-      <h2>Why it’s private</h2>
-      <p>
-        Unlike most “online” editors, Klipzo never uploads your {tool.kind}. Everything —
-        decoding, editing, and export — happens on your own device inside the browser. There’s
-        no server that receives your file, no account, and no watermark on what you export.
-        <a href="/how-it-works">See exactly how it works →</a>
-      </p>
-    </section>
+    {
+      content?.guide && (
+        <section class="tool__section">
+          <h2>Practice with a sample file</h2>
+          <a href={`/guides/${content.guide.slug}`}>{content.guide.title} →</a>
+        </section>
+      )
+    }
 
-    <AdSlot minHeight={280} label="Advertisement" />
+    {
+      available && (
+        <section class="tool__section tool__privacy k-card">
+          <h2>Why it’s private</h2>
+          <p>
+            Unlike most “online” editors, Klipzo never uploads your {tool.kind}. Everything —
+            decoding, editing, and export — happens on your own device inside the browser. There’s
+            no server that receives your file, no account, and no watermark on what you export.
+            <a href="/how-it-works">See exactly how it works →</a>
+          </p>
+        </section>
+      )
+    }
 
-    <FaqAccordion items={faqs} />
+    {
+      !available && (
+        <p>
+          <a href="/guides/how-to-remove-a-background-in-your-browser">
+            Prepare a photo for a cutout →
+          </a>
+        </p>
+      )
+    }
+
+    {available && <FaqAccordion items={faqs} />}
 
     {
       related.length > 0 && (

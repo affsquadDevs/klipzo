@@ -189,12 +189,12 @@ export const PHOTO_TOOLS: Tool[] = [
     slug: "remove-background",
     kind: "photo",
     label: "Remove background",
-    h1: "Remove an image background — on your device",
-    title: "Remove Background from Image — Free, On-Device, Private",
+    h1: "Background removal availability",
+    title: "Background removal availability",
     description:
-      "Cut out the background from a photo using on-device AI. The model runs in your browser — your image is never uploaded to a server.",
+      "Automatic background removal is currently unavailable in Klipzo. You can crop your photo to prepare it for a cutout.",
     editorPreset: "remove-bg",
-    tagline: "On-device cutouts, no server.",
+    tagline: "Automatic cutouts are unavailable.",
     status: "phase-2",
   },
 ];
