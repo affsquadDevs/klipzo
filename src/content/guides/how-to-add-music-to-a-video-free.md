@@ -48,6 +48,8 @@ That is the whole process. Since there is no upload or server round trip, the on
 
 The most common mistake is music that drowns out speech. If your clip already has dialogue or natural sound you want to keep, lower the clip's volume rather than cranking the music down to nothing — that keeps both audible. A short fade out on the music track also stops it from ending abruptly.
 
+If your clip opens with a spoken hook, try [starting the music after the opening line](/guides/how-to-start-background-music-after-a-video-hook). The worked example shows how to place the cue at a cut and fade under the last shot.
+
 If you want to reuse audio that is already inside another video, you can [extract the audio from a video](/extract-audio-from-video) first to get a clean file, then bring that file in here as a music track.
 
 ## Limits and browser support, honestly
