@@ -10,6 +10,19 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(
     +new Date(a.data.dateModified ?? a.data.datePublished),
 );
 
+const taskLinks = [
+  { id: "how-to-remove-gps-location-from-a-photo", label: "Remove GPS data before sharing a photo" },
+  { id: "how-to-blur-a-face-in-a-photo", label: "Hide a face before posting a photo" },
+  {
+    id: "how-to-add-captions-to-a-video-automatically",
+    label: "Make a video understandable with the sound off",
+  },
+  {
+    id: "how-to-start-background-music-after-a-video-hook",
+    label: "Bring in music after a spoken opening",
+  },
+].filter(({ id }) => guides.some((guide) => guide.id === id));
+
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
   { name: "Guides", path: "/guides" },
@@ -31,6 +44,21 @@ const schema = [organizationSchema(), websiteSchema(), breadcrumbSchema(crumbs)]
       account, and nothing uploaded.
     </p>
   </header>
+
+  {
+    taskLinks.length > 0 && (
+      <section class="guide-tasks" aria-labelledby="guide-tasks-heading">
+        <h2 id="guide-tasks-heading">Find a guide for your task</h2>
+        <ul>
+          {taskLinks.map(({ id, label }) => (
+            <li>
+              <a href={`/guides/${id}`}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   {
     guides.length === 0 ? (
@@ -69,6 +97,20 @@ const schema = [organizationSchema(), websiteSchema(), breadcrumbSchema(crumbs)]
     color: var(--color-fg-muted);
     font-size: 1.05rem;
     line-height: 1.6;
+  }
+  .guide-tasks h2 {
+    font-size: 1.25rem;
+    font-weight: 640;
+  }
+  .guide-tasks ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.65rem 1rem;
+    margin-top: 0.75rem;
+  }
+  .guide-tasks a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .guides-list {
     display: grid;
