@@ -22,6 +22,7 @@ interface Props {
   ogImage?: string;
   ogType?: "website" | "article";
   noindex?: boolean;
+  allowAds?: boolean;
   schema?: Array<object | undefined | null>;
   /** Default theme for this page. Content pages: light. Editor: dark. */
   theme?: "light" | "dark";
@@ -38,6 +39,7 @@ const {
   ogImage,
   ogType,
   noindex,
+  allowAds,
   schema,
   theme = "light",
   bareChrome = false,
@@ -55,7 +57,7 @@ const {
 
     {/* Google Tag Manager + Consent Mode v2 — kept as high in <head> as possible.
         Emits nothing until real ids are set in MONETIZATION (src/config/site.ts). */}
-    <ConsentAnalytics />
+    <ConsentAnalytics allowAds={allowAds} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />

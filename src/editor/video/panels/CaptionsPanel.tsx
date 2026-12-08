@@ -82,7 +82,7 @@ export function CaptionsPanel({ filename }: Props) {
         <>
           <p className="ed-panel__hint">
             Generates captions from your speech <strong>on your device</strong> — the audio is never
-            uploaded. Only the model is downloaded (once, then cached). {support.note}
+            uploaded. The model downloads on the first run and can be cached by your browser. {support.note}
           </p>
 
           {busy ? (
@@ -116,7 +116,7 @@ export function CaptionsPanel({ filename }: Props) {
             <button className="k-btn k-btn-ghost ed-btn-sm" onClick={exportSrt}>⤓ Export .srt</button>
             <button className="k-btn k-btn-ghost ed-btn-sm" onClick={clearCaptionsAction}>Clear captions</button>
           </div>
-          <p className="ed-panel__hint">Edit any caption in the <strong>Text</strong> tool (click its bar under the timeline). Auto-detected timings may need small tweaks.</p>
+          <p className="ed-panel__hint">Select a caption bar under the timeline, then open <strong>Text</strong> to edit its wording or timing.</p>
         </div>
       )}
     </div>

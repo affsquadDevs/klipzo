@@ -97,7 +97,7 @@ export function MetadataPanel({ file }: Props) {
       )}
 
       <p className="ed-panel__hint">
-        Click <strong>Export</strong> to download a clean copy — re-encoding removes all EXIF, GPS, and other metadata. Nothing is uploaded.
+        Click <strong>Export</strong> to download a clean copy — re-encoding removes the source EXIF and GPS tags. Nothing is uploaded.
       </p>
 
       <style>{`

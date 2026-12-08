@@ -15,7 +15,7 @@ All launch-blocking config is now set in `src/config/site.ts`:
 - **GTM** `GTM-5225JJ9M` (`MONETIZATION.gtmContainerId`) — loaded high in `<head>` via
   `<ConsentAnalytics>` (after the Consent Mode v2 default) + `<noscript>` after `<body>`.
 - **AdSense** `ca-pub-2980943706375055` (`MONETIZATION.adsensePublisherId`) — async loader
-  in `<head>` on every page; `<AdSlot>` renders real units on content pages. `public/ads.txt`
+  can load on the two reviewed tutorials on `https://klipzo.app` only. `public/ads.txt`
   = `google.com, pub-2980943706375055, DIRECT, f08c47fec0942fa0`.
 - `CONTACT_EMAIL` = `hello@klipzo.app`, `ORG_LEGAL_NAME` = `Klipzo Team`, `AUTHOR_NAME` = `Klipzo Team`.
 
@@ -50,8 +50,7 @@ The header/footer `<Logo />` uses the same geometry.
 ## Decisions already encoded (no action needed unless you change strategy)
 
 - **Cross-origin isolation:** OFF site-wide (`ISOLATION.isolateEditorRoute = false`).
-  Ads work on every page. Only flip if you later need multi-threaded ffmpeg.wasm — then
-  isolate `/editor` with `COEP: credentialless` and keep it ad-free. See `public/_headers`.
+  Only flip if you later need multi-threaded ffmpeg.wasm. See `public/_headers`.
 - **Primary locale:** `en-US`. Add sibling dictionaries under `src/i18n/` to localize.
 
 ## Consent / CMP (§7) — action required for EEA/UK/CH personalized ads
@@ -95,8 +94,7 @@ tracking (the primary paths work and are verified in-browser):
   fallbacks. Wire them if you need coverage for browsers without WebCodecs encode.
 - **Large-file warning UI**: `isLargeFile()` / `LARGE_FILE_BYTES` exist in
   `src/editor/core/media.ts` but aren't yet surfaced as a pre-import confirm prompt.
-- **Background removal** (`/remove-background`) is a phase-2 on-device model (content
-  page ships; editor preset not yet implemented).
+- **Background removal** (`/remove-background`) is unavailable. The legacy landing URL explains availability and links to photo preparation.
 - **Lighthouse**: run it on the deployed content pages to confirm the CWV budget
   (the static architecture + bundle isolation are already verified via `npm run qa`).
 

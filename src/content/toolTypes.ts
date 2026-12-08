@@ -26,6 +26,7 @@ export interface ToolContent {
   faqs: Array<{ question: string; answer: string }>;
   /** 3–6 concrete, page-specific tips. */
   tips: string[];
+  guide?: { slug: string; title: string };
   /** Related tool slugs for internal linking. */
   related: string[];
 }

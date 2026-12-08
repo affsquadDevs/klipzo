@@ -5,7 +5,9 @@ import { formatDate } from "../../i18n/format";
 import { breadcrumbSchema, organizationSchema, websiteSchema, type Crumb } from "../../lib/seo";
 
 const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(
-  (a, b) => +new Date(b.data.datePublished) - +new Date(a.data.datePublished),
+  (a, b) =>
+    +new Date(b.data.dateModified ?? b.data.datePublished) -
+    +new Date(a.data.dateModified ?? a.data.datePublished),
 );
 
 const crumbs: Crumb[] = [
@@ -41,7 +43,10 @@ const schema = [organizationSchema(), websiteSchema(), breadcrumbSchema(crumbs)]
               <span class="guides-item__cat">{guide.data.category}</span>
               <h2>{guide.data.title}</h2>
               <p>{guide.data.excerpt ?? guide.data.description}</p>
-              <span class="guides-item__date">{formatDate(guide.data.datePublished)}</span>
+              <span class="guides-item__date">
+                {guide.data.dateModified && "Updated "}
+                {formatDate(guide.data.dateModified ?? guide.data.datePublished)}
+              </span>
             </a>
           </li>
         ))}
@@ -67,7 +72,7 @@ const schema = [organizationSchema(), websiteSchema(), breadcrumbSchema(crumbs)]
   }
   .guides-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
     gap: 1rem;
     margin-top: 1.5rem;
   }

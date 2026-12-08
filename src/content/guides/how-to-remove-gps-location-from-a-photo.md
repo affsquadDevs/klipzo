@@ -1,66 +1,33 @@
 ---
 title: "How to remove GPS location data from a photo"
-description: "Strip the GPS coordinates and other EXIF metadata from a photo in your browser, so you don't reveal where it was taken. Free, private, and nothing is uploaded."
-excerpt: "Open Klipzo, load your photo, and the EXIF panel shows any GPS location saved in it. Export a copy and the re-encode removes the coordinates and all other metadata, entirely on your device."
+description: "Check a photo for GPS tags, export a clean copy, and verify it with a downloadable practice image."
+excerpt: "Practice with a JPEG containing synthetic GPS and camera tags. Export a copy, reopen it, and check which details are gone before sharing a photo of your own."
 datePublished: "2026-07-06"
+dateModified: "2026-12-04"
 category: "Privacy"
-faqs:
-  - question: "Why does my photo have GPS location in it?"
-    answer: "Most phones geotag photos by default, saving the exact coordinates where each shot was taken into the file's EXIF metadata. Anyone you send the photo to can read it back out."
-  - question: "Does exporting really remove the GPS data?"
-    answer: "Yes. Exporting re-encodes the image on your device, which produces a fresh file with no EXIF, no GPS, and no other metadata attached. The visible pixels are unchanged."
-  - question: "Is my photo uploaded to strip its location?"
-    answer: "No. The metadata is read and removed in your browser, so your image and everything it reveals stay entirely on your device."
-  - question: "How do I check what location is in a photo?"
-    answer: "Open the EXIF panel in Klipzo. If the file contains GPS coordinates, they are shown with a warning so you can strip them before sharing."
-relatedTools: ["remove-exif", "blur-image", "compress-image", "resize-image"]
+relatedTools: ["remove-exif", "blur-image", "resize-image"]
 ---
 
-You can remove the GPS location from a photo for free by loading it into an in-browser tool like Klipzo, reviewing the metadata, and exporting a clean copy. Open the [remove EXIF](/remove-exif) tool, drop in your image, and the panel shows you exactly what is embedded, including any GPS coordinates flagged with a privacy warning. Export the photo and the re-encode produces a fresh file with no EXIF, no location, and no other metadata attached. Because every step runs on your own device in your browser, nothing is uploaded, there is no account to create, and Klipzo does not add its own watermark. It is completely free.
+Use the [EXIF tool](/remove-exif) to read the GPS and camera tags in a photo, then export a newly encoded copy. Keep the original in your private library if you want to retain its capture date or camera settings.
 
-## Why stripping location in the browser matters
+## Practice with a JPEG containing GPS tags
 
-Your photo's location is not visible in the picture itself. It is stored as EXIF metadata, a small block of data your camera writes into the file alongside the pixels. That block can hold the camera and lens, the capture date and time, exposure settings, and, on most phones, the exact GPS coordinates where the shot was taken. Anyone you send the file to can read those coordinates straight back out, which can reveal your home, your workplace, or wherever you happen to be.
+<a href="/examples/exif-location-sample.jpg" download>Download the practice JPEG</a>. Its solid teal image, camera name, capture date, and coordinates were generated for this example. The coordinates are **0.00000, 0.00000**.
 
-Many "online metadata removers" ask you to upload the very file whose location you are trying to protect. That means your image, and the coordinates you want gone, land on someone else's server before anything is stripped. It is an odd trade: you hand over the sensitive data to a stranger to make it less exposed.
+1. Open the [EXIF editor](/editor?tool=exif). Choose the practice JPEG from the file picker. On a phone, use your browser's download folder rather than picking a separately saved copy from the photo library.
+2. Wait for **Metadata (EXIF)** to finish reading the file. Look for **Synthetic Camera** and the GPS warning with the two zero coordinates.
+3. Choose **Export**, select JPEG or PNG, then choose **Download**. Keep the exported copy separate from the input.
+4. Open the exported file in the EXIF editor. The camera name and GPS warning should be gone, and the panel should say **No camera or GPS metadata found in this file**. If the warning is still there, check that you selected the new copy.
+5. Share the downloaded copy. Check its filename for location or personal details first.
 
-Klipzo works the other way around. Your photo is read directly into the page, and the metadata is parsed and removed by your own device. There is no upload step, so the location never leaves your machine. That is the whole point of doing this locally: the file you are trying to keep private stays private the entire time.
+## What changes during export
 
-## What you need
+The export re-encodes the canvas, dropping the source EXIF camera, date and GPS tags. JPEG and lossy WebP can change pixel values through compression. Use PNG when you need lossless encoding of the rendered canvas. Any edits you applied before export, such as a resize or crop, also appear in the copy.
 
-- A modern browser. Any current version of Chrome, Edge, Firefox, or Safari works.
-- The photo on your device. Common formats like JPG, PNG, and WebP all load fine.
-- Nothing else. No account, no install, no plugins.
+A file can still reveal a location through a sign, building, or reflection in the picture. [Blur or pixelate that area](/guides/how-to-blur-a-face-in-a-photo) before export. The EXIF panel checks supported embedded tags. Sharing services can attach their own location information after upload.
 
-## Step-by-step: remove GPS location from a photo
+## If the panel is empty or the photo will not open
 
-1. Open the [remove EXIF](/remove-exif) tool, or start from [the editor](/editor) and open the EXIF tool from there.
-2. Drag your photo onto the page, or click to browse and select it. It loads locally, so this is instant even for a large image.
-3. Review the metadata. The panel lists what the file contains: camera, lens, capture date, and settings. If there are GPS coordinates, they are flagged with a privacy warning so you can see at a glance whether the file gives away where it was taken.
-4. Click export and choose a format. Re-encoding the image writes a brand-new file, and that new file carries no EXIF, no GPS, and no other metadata.
-5. Download the clean copy. Share that one instead of the original, and the location goes nowhere with it.
-
-That is the whole process. There is no separate "strip" button to hunt for, because a clean re-encode is simply how every Klipzo export behaves. The moment you export, the metadata is gone.
-
-## Honest notes and limits
-
-A few things are worth being clear about so you know exactly what you are getting.
-
-- **What actually gets removed.** Exporting strips all of the metadata, not just the GPS block. The camera model, timestamps, and settings go too. For privacy that is usually what you want, but if you were relying on those tags for your own records, keep the original file somewhere safe before you share the clean copy.
-- **The pixels are unchanged.** Removing metadata does not touch the image itself. The photo looks identical; only the hidden data is gone. If something visible in the frame gives away the location, like a street sign or a house number, metadata stripping will not help with that. For those cases, [blur the image](/blur-image) over the giveaway before you export.
-- **Phone photos versus screenshots.** Photos taken on a phone almost always carry GPS coordinates, so they are the ones most worth checking. Screenshots and images saved from the web usually have no location data at all, though it costs you nothing to confirm in the panel.
-- **Any format works.** Every export format produces a metadata-free file, so pick based on the image, not on privacy. JPG and WebP give you a smaller file, while PNG stays lossless.
-
-## What to do next
-
-Once the location is stripped, you may want to get the file ready for wherever it is going:
-
-- [Compress the image](/compress-image) to shrink the file for faster sharing or upload, still entirely on your device.
-- [Resize the image](/resize-image) to fit a specific platform, like a smaller version for the web or a square for a profile.
-- [Blur part of the image](/blur-image) if there is something visible in the frame, like a face or an address, that you would rather not share.
-
-Every one of these steps also runs locally, so your photo stays private from start to finish. If you want to understand why that is, our guide to [how browser editing keeps your files private](/guides/how-browser-editing-keeps-files-private) explains what "no upload" really means and how you can verify it for yourself.
-
-## Quick recap
-
-Removing GPS location from a photo without uploading it is straightforward with a client-side tool. Load your image into the [remove EXIF](/remove-exif) tool, review the metadata (any coordinates are flagged with a warning), and export a copy in any format. The re-encode produces a clean file with no EXIF, no GPS, and no other metadata, while the visible image stays exactly the same. It is free, needs no account, adds no Klipzo branding, and keeps your photo, and its location, on your own device the entire time.
+- **No camera or GPS metadata found** often means the image already lacks those tags or they were stripped by another app. Try the practice JPEG to verify that the panel can display tagged data.
+- **The photo will not decode** can occur with phone formats the browser cannot read, such as some HEIC files. Create a JPEG copy on your device, then inspect that copy for tags before you share it.
+- **The downloaded copy is larger than expected** can happen when exporting a photo as PNG. Try JPEG for a smaller copy, then reopen the new file and check the tags again.
