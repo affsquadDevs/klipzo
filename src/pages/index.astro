@@ -85,6 +85,31 @@ const schema = [
     </div>
   </section>
 
+  <section class="k-container k-section" aria-labelledby="practice-heading">
+    <div class="k-section__head">
+      <h2 id="practice-heading">Try an edit step by step</h2>
+      <p>Use a practice file or follow a timed example. <a href="/guides">Browse all guides →</a></p>
+    </div>
+    <div class="k-features">
+      <a class="k-feature k-card" href="/guides/how-to-compress-a-photo-without-losing-quality">
+        <h3>Fit an image under 45 KB</h3>
+        <p>Compare three JPEG exports of a trail poster. See when you can keep the original dimensions by changing quality alone.</p>
+      </a>
+      <a class="k-feature k-card" href="/guides/how-to-remove-gps-location-from-a-photo">
+        <h3>Check a photo for location data</h3>
+        <p>Find the GPS tags in a sample photo, export a copy and reopen it to check what disappeared.</p>
+      </a>
+      <a class="k-feature k-card" href="/guides/how-to-add-captions-to-a-video-automatically">
+        <h3>Correct a spoken caption</h3>
+        <p>Compare a short recording with its transcript, fix the timing and check the downloaded subtitles.</p>
+      </a>
+      <a class="k-feature k-card" href="/guides/how-to-start-background-music-after-a-video-hook">
+        <h3>Keep the opening line clear</h3>
+        <p>Follow a 20-second demo plan to cue music at the first cut and fade it under the final shot.</p>
+      </a>
+    </div>
+  </section>
+
   <!-- How it works -->
   <section class="k-container k-section">
     <div class="k-section__head">
@@ -108,13 +133,13 @@ const schema = [
         <span class="k-step__num">3</span>
         <span class="k-step__icon" aria-hidden="true">⬇️</span>
         <h3>Export &amp; you’re done</h3>
-        <p>Download the result at full quality. Nothing was ever sent anywhere. Close the tab and it’s gone.</p>
+        <p>Download the result and check it before sharing. Nothing was ever sent anywhere. Close the tab and it’s gone.</p>
       </li>
     </ol>
   </section>
 
   <!-- Photo tools -->
-  <section class="k-container k-section">
+  <section id="photo-tools" class="k-container k-section">
     <div class="k-section__head">
       <h2>Photo tools</h2>
       <p>Edit, convert, and optimize images instantly, in your browser.</p>
@@ -125,119 +150,13 @@ const schema = [
   </section>
 
   <!-- Video tools -->
-  <section class="k-container k-section">
+  <section id="video-tools" class="k-container k-section">
     <div class="k-section__head">
       <h2>Video tools</h2>
       <p>Trim, convert, and reframe video with hardware-accelerated WebCodecs.</p>
     </div>
     <div class="k-grid">
       {VIDEO_TOOLS.map((tool) => <ToolCard tool={tool} />)}
-    </div>
-  </section>
-
-  <!-- Standout features -->
-  <section class="k-container k-section">
-    <div class="k-section__head">
-      <h2>More than a converter</h2>
-      <p>Studio-grade editing that still runs entirely on your device.</p>
-    </div>
-    <div class="k-features">
-      <a class="k-feature k-card" href="/auto-caption-video">
-        <span class="k-feature__icon" aria-hidden="true">💬</span>
-        <h3>AI auto-captions</h3>
-        <p>On-device speech-to-text writes your subtitles. Audio never uploaded. Export burned-in or as .srt.</p>
-      </a>
-      <a class="k-feature k-card" href="/green-screen-video">
-        <span class="k-feature__icon" aria-hidden="true">🟢</span>
-        <h3>Green screen</h3>
-        <p>Chroma-key a solid background out and drop your subject onto a new scene.</p>
-      </a>
-      <a class="k-feature k-card" href="/speed-up-video">
-        <span class="k-feature__icon" aria-hidden="true">⏩</span>
-        <h3>Speed 0.25×–4×</h3>
-        <p>Speed up or slow down clips with pitch-preserved audio, so voices stay natural.</p>
-      </a>
-      <a class="k-feature k-card" href="/add-music-to-video">
-        <span class="k-feature__icon" aria-hidden="true">🎵</span>
-        <h3>Music &amp; voiceover</h3>
-        <p>Layer a soundtrack or record a mic voiceover, mixed on-device with volume and fades.</p>
-      </a>
-      <a class="k-feature k-card" href="/add-text-to-video">
-        <span class="k-feature__icon" aria-hidden="true">🔤</span>
-        <h3>Text, titles &amp; watermarks</h3>
-        <p>Animated titles and captions with keyframed position and fade in/out.</p>
-      </a>
-      <a class="k-feature k-card" href="/video-to-gif">
-        <span class="k-feature__icon" aria-hidden="true">🎞️</span>
-        <h3>Video to GIF</h3>
-        <p>Turn any clip into a crisp, looping GIF, trimmed and sized exactly how you want.</p>
-      </a>
-      <a class="k-feature k-card" href="/blur-image">
-        <span class="k-feature__icon" aria-hidden="true">🌫️</span>
-        <h3>Blur &amp; censor</h3>
-        <p>Blur or pixelate faces, license plates, and sensitive details, baked in on your device.</p>
-      </a>
-      <a class="k-feature k-card" href="/remove-exif">
-        <span class="k-feature__icon" aria-hidden="true">🛡️</span>
-        <h3>Strip photo metadata</h3>
-        <p>See the hidden camera and GPS data in a photo, then export a clean copy with it removed.</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- How Klipzo compares -->
-  <section class="k-container k-section">
-    <div class="k-section__head">
-      <h2>How Klipzo compares</h2>
-      <p>The same edits, without the upload, the account, or the watermark.</p>
-    </div>
-    <div class="k-compare">
-      <table class="k-compare__table">
-        <thead>
-          <tr>
-            <th scope="col">Feature</th>
-            <th scope="col" class="k-compare__us">Klipzo</th>
-            <th scope="col">Typical online editor</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Your files stay on your device</th>
-            <td class="k-compare__us"><span class="k-yes">✓ Always</span></td>
-            <td><span class="k-no">Uploaded to a server</span></td>
-          </tr>
-          <tr>
-            <th scope="row">No account or sign-up</th>
-            <td class="k-compare__us"><span class="k-yes">✓ Never asked</span></td>
-            <td><span class="k-no">Often required</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Watermark on exports</th>
-            <td class="k-compare__us"><span class="k-yes">✓ None</span></td>
-            <td><span class="k-no">Common on free tiers</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Price</th>
-            <td class="k-compare__us"><span class="k-yes">✓ Free, no paid tier</span></td>
-            <td><span class="k-no">Freemium / limits</span></td>
-          </tr>
-          <tr>
-            <th scope="row">File-size limit</th>
-            <td class="k-compare__us"><span class="k-yes">Only your device’s memory</span></td>
-            <td><span class="k-no">Server-imposed caps</span></td>
-          </tr>
-          <tr>
-            <th scope="row">On-device AI captions</th>
-            <td class="k-compare__us"><span class="k-yes">✓ Yes</span></td>
-            <td><span class="k-no">Cloud-processed, if any</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Open source &amp; auditable</th>
-            <td class="k-compare__us"><span class="k-yes">✓ Yes</span></td>
-            <td><span class="k-no">Closed</span></td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </section>
 
@@ -660,10 +579,13 @@ const schema = [
     line-height: 1.55;
   }
 
-  /* Standout features */
+  #photo-tools,
+  #video-tools {
+    scroll-margin-top: 5rem;
+  }
   .k-features {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: 0.85rem;
   }
   .k-feature {
@@ -677,12 +599,6 @@ const schema = [
     border-color: var(--color-accent);
     transform: translateY(-2px);
   }
-  .k-feature__icon {
-    font-size: 1.6rem;
-    line-height: 1;
-    display: block;
-    margin-bottom: 0.6rem;
-  }
   .k-feature h3 {
     font-size: 1.05rem;
     font-weight: 640;
@@ -693,48 +609,6 @@ const schema = [
     color: var(--color-fg-muted);
     font-size: 0.92rem;
     line-height: 1.55;
-  }
-
-  /* Comparison table */
-  .k-compare {
-    overflow-x: auto;
-    border-radius: var(--radius-lg, 1rem);
-  }
-  .k-compare__table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 34rem;
-    font-size: 0.95rem;
-  }
-  .k-compare__table th,
-  .k-compare__table td {
-    text-align: left;
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .k-compare__table thead th {
-    font-weight: 640;
-    color: var(--color-fg);
-    border-bottom: 2px solid var(--color-border);
-  }
-  .k-compare__table tbody th {
-    font-weight: 500;
-    color: var(--color-fg-muted);
-  }
-  .k-compare__table th.k-compare__us,
-  .k-compare__table td.k-compare__us {
-    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
-    border-inline: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
-  }
-  .k-compare__table thead th.k-compare__us {
-    color: var(--color-accent);
-  }
-  .k-yes {
-    color: var(--color-fg);
-    font-weight: 560;
-  }
-  .k-no {
-    color: var(--color-fg-subtle);
   }
 
   /* Verify it yourself */

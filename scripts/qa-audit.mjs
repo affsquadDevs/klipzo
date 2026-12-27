@@ -99,9 +99,13 @@ console.log(`\n[5] Internal links resolve`);
       existsSync(join(DIST, clean)) // static asset
     );
   };
+  const home = readFileSync(join(DIST, "index.html"), "utf8");
   const broken = new Set();
   for (const f of htmlFiles) {
     const html = readFileSync(f, "utf8");
+    for (const [, id] of html.matchAll(/href="\/#([^"]+)"/g)) {
+      if (!home.includes(`id="${id}"`)) broken.add(`/#${id}`);
+    }
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
       const href = m[1];
       if (href.startsWith("//")) continue;
