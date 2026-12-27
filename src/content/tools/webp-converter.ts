@@ -5,17 +5,16 @@ const content: ToolContent = {
   intro:
     "To convert images to and from WebP for free without uploading anything, open Klipzo, drop in your file, and export as WebP for smaller, faster-loading web images — or convert an existing .webp back to PNG or JPEG. It all runs in your browser on your own device, with no account and no watermark.",
   body:
-    "WebP typically produces files 25–35% smaller than JPEG or PNG at the same visual quality, which means faster pages and lower bandwidth. Klipzo lets you go both directions: turn a heavy PNG or JPEG into a lightweight WebP for a website or app, or convert a .webp you downloaded into a PNG or JPEG that older software and social uploaders accept. A quality slider on export lets you trade file size against fidelity, and because the encode happens locally on Canvas, even batches of large photos convert instantly with no server round-trip.",
+    "If an upload form rejects a WebP, changing the filename to .jpg won’t change how the image is encoded. Open the WebP here and download a JPEG for an opaque photo or a PNG for artwork with a transparent background. Going the other way, compare the WebP download with the original before swapping it into a website.",
   howTo: {
     title: "How to convert to and from WebP online",
     description: "Encode images as WebP or decode WebP back to PNG or JPEG, entirely in your browser.",
     totalTime: "PT1M",
     steps: [
-      { name: "Open the converter", text: "Go to Klipzo and drag your image in, or click to browse. A PNG, JPEG, or existing .webp all load instantly on your device." },
-      { name: "Pick the target format", text: "Choose WebP to shrink an image for the web, or choose PNG/JPEG to convert an existing WebP into a more widely supported format." },
-      { name: "Set the quality", text: "For WebP or JPEG, drag the quality slider to balance file size and sharpness. Watch the estimated output size update as you adjust." },
-      { name: "Preview the result", text: "Compare the converted image against the original to confirm the compression level looks right before you save." },
-      { name: "Export and download", text: "Click Export to download the converted file. No sign-up, no watermark, and metadata is stripped on the way out." },
+      { name: "Load your file", text: "Choose a photo or WebP image. Select Export if the dialog is closed." },
+      { name: "Pick the target", text: "Choose WebP if enabled. To open a WebP in an older app, choose PNG for transparency or JPEG for an opaque photo." },
+      { name: "Set Quality", text: "JPEG and WebP show a Quality slider. Keep Scale at 100% to compare formats at equal dimensions." },
+      { name: "Download and compare", text: "Check the saved size and open the file in the target app. Inspect transparent edges over a contrasting color." },
     ],
   },
   faqs: [
@@ -37,7 +36,7 @@ const content: ToolContent = {
     {
       question: "Will WebP look worse than my original JPEG or PNG?",
       answer:
-        "At the same file size WebP usually looks as good or better. You control the trade-off with the quality slider; set it near the top for near-lossless results.",
+        "Encoding a JPEG again can soften fine detail. Compare edges and lettering at 100% zoom, especially if the original already has compression artifacts.",
     },
     {
       question: "Does WebP support transparency?",
@@ -47,9 +46,9 @@ const content: ToolContent = {
   ],
   tips: [
     "For photos on a website, WebP at around 80% quality is a strong default that cuts file size sharply with little visible loss.",
-    "Converting a transparent PNG? WebP preserves transparency and is far smaller than PNG for the same graphic.",
+    "Converting a transparent PNG? Check the WebP over both a dark and a light background.",
     "If a CMS or upload form rejects .webp, convert it to JPEG here first, then upload.",
-    "Run WebP through the Compress tool afterward if you need to hit a specific size budget.",
+    "If the download is too large, adjust Quality on the original and download again.",
     "Keep a copy of the original PNG if you might need to re-edit later, since re-encoding always discards some detail.",
   ],
   related: ["convert-image", "compress-image", "png-to-jpg", "jpg-to-png"],

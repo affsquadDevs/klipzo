@@ -11,11 +11,9 @@ const content: ToolContent = {
     description: "Turn a JPG into a lossless PNG in your browser, with nothing uploaded.",
     totalTime: "PT1M",
     steps: [
-      { name: "Open the editor", text: "Go to the Klipzo editor and drop your JPG in, or click to browse. It loads on your device with no upload." },
-      { name: "Open the Convert tool", text: "Select Convert from the tool rail and set the output format to PNG." },
-      { name: "Confirm PNG settings", text: "PNG is lossless, so there’s no quality slider to set — the tool preserves the current pixels as-is." },
-      { name: "Preview the image", text: "Check the preview to make sure the image looks right before exporting." },
-      { name: "Export as PNG", text: "Click Export to download the PNG. No sign-up and no watermark are added." },
+      { name: "Load the JPG", text: "Open your JPG. Select Export if the dialog is closed." },
+      { name: "Select PNG", text: "Keep Scale at 100% to preserve the current pixels. PNG has no Quality slider." },
+      { name: "Download the PNG", text: "Check the dimensions and file size. A larger PNG still contains the original JPEG artifacts." },
     ],
   },
   faqs: [

@@ -3,20 +3,19 @@ import type { ToolContent } from "../toolTypes";
 const content: ToolContent = {
   slug: "compress-image",
   intro:
-    "To compress an image for free, open Klipzo’s editor, choose Compress, drag the quality slider until the file is small enough, and export. Everything runs on your device in the browser, so your photo is never uploaded, there’s no account, and there’s no watermark. Watch the estimated file size update live as you adjust.",
+    "To meet a file size limit, load your image and choose JPEG or WebP in Export image. Try 80% Quality at 100% Scale, then select Download. Check the saved file size before reducing the dimensions.",
   body:
-    "Compression shrinks a photo’s file size by re-encoding it, which is what you want for faster-loading web pages, smaller email attachments, and staying under upload limits. Klipzo lets you re-encode JPEG, PNG, and WebP with a quality slider, and shows an estimated output size so you can trade a little visual detail for a much lighter file. For photographs, JPEG and WebP compress dramatically; WebP usually wins on size at the same quality. Because the encoding happens on your own device, there’s no queue and no waiting on a server round-trip.",
+    "A form can require both a maximum file size and a minimum width. If it needs a 1,000 px image and yours is 1,200 px wide, 80% Scale would leave just 960 px. Keep an eye on Output as you adjust Scale. PNG has no Quality slider, so use Scale or change format if the destination allows it.",
   howTo: {
     title: "How to compress an image online",
     description: "Reduce a photo’s file size with a quality slider in your browser, with nothing uploaded.",
     totalTime: "PT1M",
     steps: [
-      { name: "Open the editor", text: "Go to the Klipzo editor and drop your image in, or click to browse. It opens locally with no upload." },
-      { name: "Choose Compress", text: "Select the Compress tool from the rail. The current estimated file size appears." },
-      { name: "Drag the quality slider", text: "Lower the quality to shrink the file. The estimated output size updates live as you move the slider." },
-      { name: "Pick an output format", text: "Choose JPEG or WebP for photos to get the smallest files; WebP is usually smallest at the same quality." },
-      { name: "Check the preview", text: "Zoom in to confirm the compressed image still looks clean before you commit." },
-      { name: "Export the smaller file", text: "Click Export to download the compressed image. No sign-up and no watermark are added." },
+      { name: "Load the original", text: "Open the editor from this page and select your image. If the dialog is closed, choose Export." },
+      { name: "Choose a format", text: "Use JPEG for an opaque photo or WebP if supported by the recipient. JPEG turns transparent areas white." },
+      { name: "Set Quality", text: "Start at 80% and leave Scale at 100% to keep the width and height." },
+      { name: "Measure the download", text: "Choose Download. Saved shows a rounded size. For a strict limit, check the exact byte count in the file properties." },
+      { name: "Check detail", text: "Open the downloaded copy at full size. If edges look smeared, raise Quality. If the file is too large, lower Scale within the allowed dimensions and download again from the original." },
     ],
   },
   faqs: [
@@ -28,7 +27,7 @@ const content: ToolContent = {
     {
       question: "Do my photos get uploaded to compress them?",
       answer:
-        "Never. The re-encoding runs directly in your browser on your device, so the image is not sent anywhere. That’s also why it finishes instantly.",
+        "Never. The re-encoding runs directly in your browser on your device, so the image is not sent anywhere. Export time depends on image size and your device.",
     },
     {
       question: "Which format compresses best?",
@@ -38,7 +37,7 @@ const content: ToolContent = {
     {
       question: "Does compressing reduce image quality?",
       answer:
-        "Lossy formats like JPEG and WebP discard some detail to save space, so very low quality settings can show artifacts. Use the live preview and estimated size to find a balance that stays visually clean.",
+        "Lossy formats like JPEG and WebP discard some detail to save space, so very low quality settings can show artifacts. Compare the downloaded file with the original to find a balance that stays visually clean.",
     },
     {
       question: "Will compressing remove my photo’s metadata?",
@@ -47,12 +46,16 @@ const content: ToolContent = {
     },
   ],
   tips: [
-    "Aim for a quality around 70–80% — it usually cuts file size a lot while staying visually indistinguishable.",
-    "Resize the dimensions down first; fewer pixels compress to a much smaller file than quality changes alone.",
-    "Convert screenshots and photos from PNG to JPEG or WebP before compressing for far bigger savings.",
+    "Change one setting per download so you can tell which change affected the result.",
+    "Check minimum dimensions before reducing Scale. A 50% scale leaves one quarter of the pixels.",
+    "For screenshots, keep a PNG copy and compare the smallest lettering after JPEG export.",
     "Keep logos and graphics with sharp edges or transparency as PNG — lossy compression blurs their crisp lines.",
     "Zoom to 100% and check skies and skin tones, where JPEG artifacts show up first.",
   ],
+  guide: {
+    slug: "how-to-compress-a-photo-without-losing-quality",
+    title: "Fit a trail poster under 45 KB and check the fine print",
+  },
   related: ["resize-image", "convert-image", "png-to-jpg", "webp-converter"],
 };
 

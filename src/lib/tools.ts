@@ -72,9 +72,9 @@ export const PHOTO_TOOLS: Tool[] = [
     h1: "Compress an image online — smaller files, on your device",
     title: "Compress Image Online Free — On-Device, No Upload",
     description:
-      "Shrink JPEG, PNG, and WebP file sizes with a live quality preview. Everything runs on your device — your photos are never uploaded.",
+      "Adjust JPEG or WebP quality and scale, then check the downloaded size. Everything runs on your device — your photos are never uploaded.",
     editorPreset: "compress",
-    tagline: "Hit a target size without the blur.",
+    tagline: "Balance quality, dimensions and file size.",
     status: "v1",
   },
   {
@@ -96,7 +96,7 @@ export const PHOTO_TOOLS: Tool[] = [
     h1: "Convert PNG to JPG — free, no upload",
     title: "PNG to JPG Converter — Free, Private, No Upload",
     description:
-      "Turn PNG images into smaller JPG files right in your browser. Pick a background for transparency and control quality. Nothing is uploaded.",
+      "Turn PNG images into smaller JPG files right in your browser. See how transparency turns white and adjust JPEG quality. Nothing is uploaded.",
     editorPreset: "convert:jpg",
     tagline: "Flatten PNGs to compact JPGs.",
     status: "v1",
